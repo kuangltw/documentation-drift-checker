@@ -1,0 +1,8 @@
+# shell 腳本一律以 LF 入庫與簽出。
+# Windows 的 autocrlf 會把 .sh 轉成 CRLF，在 macOS / Linux 上執行時
+# bash 會把行尾的 \r 當成指令的一部分，直接噴 $'\r': command not found。
+# 本 plugin 的啟動器是 .sh，這條是跨平台能不能用的前提。
+*.sh text eol=lf
+
+# Python 主體同樣統一 LF，避免不同平台簽出後 diff 整檔變動
+*.py text eol=lf

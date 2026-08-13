@@ -1,0 +1,17 @@
+{
+  "description": "讀取架構 map 文件後，即時檢查該 map 引用的程式碼路徑是否已失效",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/run-python.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/check_map_drift.py\" --hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

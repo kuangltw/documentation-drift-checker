@@ -1,0 +1,15 @@
+{
+  "name": "map-drift",
+  "description": "架構 map 漂移偵測：讀 map 文件時自動檢查它引用的路徑是否還在。",
+  "owner": {
+    "name": "kuang"
+  },
+  "plugins": [
+    {
+      "name": "map-drift",
+      "description": "讀取架構 map 文件時，自動檢查它引用的程式碼路徑是否已失效，避免照著過期的 map 動手。附 /map-drift 指令可全庫盤點。",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}
