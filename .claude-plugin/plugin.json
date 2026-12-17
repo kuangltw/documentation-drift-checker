@@ -1,7 +1,7 @@
 {
   "name": "documentation-drift-checker",
   "description": "Detect stale code references in Markdown architecture documentation before AI coding agents rely on them.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "kuang"
   },
