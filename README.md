@@ -1,4 +1,25 @@
-# map-drift
+# Code Map Guard (map-drift)
+
+**Catch stale code references in architecture documentation before AI coding agents follow them.**
+
+Code Map Guard is a lightweight Claude Code plugin for detecting documentation drift in Markdown code maps. It checks whether referenced source paths still exist in the current Git checkout, warns on read, and offers an on-demand repository audit.
+
+- Automatic checks for `*-map.md` files; silent when no missing paths are detected.
+- Branch-aware path checks and optional Git-based freshness signals.
+- No LLM calls, indexing, cache, or automatic document edits.
+- Advisory only: missing paths may belong to another branch; a clean result does not establish semantic correctness.
+
+## Quick start
+
+```
+/plugin marketplace add https://github.com/kuangltw/map-drift
+/plugin install map-drift@map-drift
+/map-drift
+```
+
+Requires Python and Bash (Git Bash on Windows). The proposed display name is Code Map Guard; the existing repository, plugin identifier and command remain unchanged for compatibility.
+
+## 正體中文說明
 
 Claude Code plugin：讀取架構 map 文件時，自動檢查它引用的程式碼路徑是否已經失效。
 
