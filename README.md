@@ -110,6 +110,21 @@ The legacy environment variable names are retained for compatibility. A separate
 - Automatic checks currently target only `*-map.md` files, not arbitrary Markdown.
 - No semantic validation or synchronization guarantee.
 
+## Troubleshooting and known limitations
+
+- **No warning, and unsure whether it is clean or broken?** Set `MAP_DRIFT_DEBUG=1` (in the `env` block of `settings.json`). Swallowed errors are then written to stderr; the default stays silent.
+- **The launcher picks a working Python 3 automatically.** It test-runs `python3`, `python` and `py -3` in order, skipping the Microsoft Store stub on Windows, and silently does nothing only if none works.
+- **Case sensitivity:** Windows and macOS file systems are case-insensitive, so a map writing `src/A.py` for `src/a.py` goes unnoticed there and is reported only on Linux.
+- **Paths containing `..` (such as `src/../x.py`) are ignored**; nothing outside the repository is checked.
+
+## Development
+
+Tests use only the standard library:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ## License
 
 MIT
