@@ -31,6 +31,26 @@ map（架構地圖、模組導覽、檔案索引，隨你怎麼叫）是人工�
 需要 `python3`（或 Windows 上的 `python`）與 `bash`。
 Windows 用 Git Bash 即可，不需要額外安裝任何東西。
 
+## 快速開始
+
+這套工具只負責檢查 map，不會幫你產生 map。專案裡沒有檔名以 `-map.md` 結尾的檔案時，什麼都不會被檢查，`/docs-drift` 也只會顯示 0 支 map。這是正常現象，不是故障。
+
+1. 在你的 repo 裡新增一份 map，例如 `orders-map.md`。用反引號或表格儲存格寫出程式碼路徑；路徑要有副檔名，第一段必須是 repo 實際存在的頂層目錄（`.claude/` 這類點開頭的目錄也算）：
+
+   ```markdown
+   # 訂單模組 map
+
+   - 入口：`src/orders/create.py`
+   - 金額計算：`src/orders/pricing.py:120`
+   - 設定：`config/orders.yaml`
+   ```
+
+   也可以請 Claude 代寫：「幫 `src/orders/` 寫一份 `orders-map.md`，列出主要檔案和各自的用途。」
+
+2. 讓 Claude 讀取這份檔案。如果 `src/orders/pricing.py` 不存在，就會跳出提醒並列出找不到的路徑；全部存在時完全靜默。
+
+3. 想一次盤點整個 repo，執行 `/docs-drift`。
+
 ## 兩種用法
 
 **自動（不用做任何事）**

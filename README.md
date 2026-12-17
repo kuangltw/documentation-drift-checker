@@ -17,6 +17,26 @@ A lightweight, Git-aware Claude Code plugin for documentation drift detection. C
 
 Requires Python 3 (or Python on Windows) and Bash. Git Bash works on Windows. Existing users should disable the old plugin before installing the renamed plugin to avoid duplicate hooks. The old `/map-drift` command was renamed to `/docs-drift`; the duplicate `commands/map-drift.md` has been removed.
 
+## Quick start
+
+This tool only checks maps; it does not create them. Without a file whose name ends in `-map.md`, nothing is checked, and `/docs-drift` reports 0 maps. That is expected, not a malfunction.
+
+1. Create a map in your repository, for example `orders-map.md`. List code paths in backticks or in table cells. Paths need a file extension, and the first segment must be an existing top-level directory (dot-prefixed ones such as `.claude/` count):
+
+   ```markdown
+   # Orders module map
+
+   - Entry point: `src/orders/create.py`
+   - Pricing: `src/orders/pricing.py:120`
+   - Config: `config/orders.yaml`
+   ```
+
+   You can ask Claude to draft one: "Write `orders-map.md` for `src/orders/`, listing the main files and what each does."
+
+2. Let Claude read the file. If `src/orders/pricing.py` does not exist, a warning lists the missing path. If every path exists, nothing is shown.
+
+3. Run `/docs-drift` for an audit of every map in the repository.
+
 ## Usage
 
 Automatic: when Claude Code reads a file ending in `-map.md`, check its references. Warn only when missing paths are detected; otherwise remain silent.
