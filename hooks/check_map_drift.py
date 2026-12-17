@@ -61,11 +61,11 @@ _EXT = ext_pattern()
 # `x.py:47-63,229-244`、`x.py:42 / :70`、`x.py:404（附註文字）`），因此只要求
 # 「: 後以數字開頭」，其餘到閉反引號前一律放行；捕捉組只取路徑本身，
 # 行號不參與存在性檢查。
-BACKTICK_RE = re.compile(r'`([\w][\w/.\-]*/[\w/.\-]+\.%s)(?::\d[^`]*)?`' % _EXT)
+BACKTICK_RE = re.compile(r'`(\.?[\w][\w/.\-]*/[\w/.\-]+\.%s)(?::\d[^`]*)?`' % _EXT)
 # 裸路徑刻意不寫死開頭目錄名（apps/、src/ 之類只在單一專案成立）：
 # 實際的頂層目錄由 repo_top_dirs() 動態取得後在 extract_refs 過濾，
 # 那道過濾同時也是散文誤抓的主要防線。
-BARE_RE = re.compile(r'(?<![`\w/])([\w][\w/.\-]*/[\w/.\-]+\.%s)(?![`\w])' % _EXT)
+BARE_RE = re.compile(r'(?<![`\w/.])(\.?[\w][\w/.\-]*/[\w/.\-]+\.%s)(?![`\w])' % _EXT)
 
 # 明顯不是「repo 內程式碼」的引用，排除以免誤報
 SKIP_RE = re.compile(r'^(https?:|//|node_modules/|vendor/)', re.I)
@@ -124,10 +124,11 @@ def repo_top_dirs(code_root):
     """列出 repo 根目錄下實際存在的頂層目錄名，供路徑過濾使用。
 
     動態取得而非寫死目錄名，這樣同一支 plugin 換到別的 repo 也能用。
+    以點開頭的目錄（.claude、.github 等）也納入，只排除 .git 本身。
     """
     try:
         return {d for d in os.listdir(code_root)
-                if os.path.isdir(os.path.join(code_root, d)) and not d.startswith('.')}
+                if os.path.isdir(os.path.join(code_root, d)) and d != '.git'}
     except Exception:
         return set()
 

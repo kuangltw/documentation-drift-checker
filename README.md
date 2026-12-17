@@ -64,9 +64,7 @@ Arbitrary extensions are intentionally excluded to reduce false positives from i
 
 ### Dot-prefixed directories
 
-Referenced paths whose first segment is a dot-prefixed directory (for example `.claude/hooks/x.js` or `.github/workflows/ci.yml`) are **not checked**. The checker only validates paths whose first segment is a non-dot top-level directory of the code root.
-
-A map file located inside such a directory (for example `.claude/docs/effects-map.md`) is still discovered. But if all of its references start with a dot-prefixed directory, nothing remains to check, so the map is omitted from the `--full` report instead of being shown as clean. A clean or missing entry is therefore not proof that those references exist.
+Referenced paths whose first segment is a dot-prefixed top-level directory that actually exists in the code root (for example `.claude/hooks/x.js` or `.github/workflows/ci.yml`) are checked like any other path. Only `.git` is excluded. Relative forms such as `./src/x.js` are still ignored.
 
 ### Code root
 
