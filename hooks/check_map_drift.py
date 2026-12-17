@@ -347,6 +347,14 @@ def run_full(root, explicit_root):
     print('%d 支 map / %d 條引用：L1 找不到 %d、L2 自有檔較新 %d、L2 共用檔較新 %d'
           % (len(rows), tr, t1, t2, t2s))
 
+    if not rows:
+        # 0 支 map 時不能說「路徑都存在」：根本沒有東西被檢查，那句話會被誤讀成驗證通過。
+        print()
+        print('=== 沒有檢查任何項目：找不到含程式碼路徑引用的 *-map.md ===')
+        print('本工具只檢查、不產生 map。請先建立檔名以 -map.md 結尾的文件，')
+        print('並用反引號寫出程式碼路徑（例如 `src/foo/bar.py`），詳見 README 的「快速開始」。')
+        return
+
     detail = [r for r in rows if r['missing']]
     print()
     if detail:
