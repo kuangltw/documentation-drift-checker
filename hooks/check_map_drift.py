@@ -33,6 +33,7 @@ import os
 import re
 import subprocess
 import sys
+import traceback
 
 # 副檔名清單決定「什麼算程式碼引用」。預設涵蓋常見語言，可用環境變數覆寫：
 #     MAP_DRIFT_EXTS="php,js,vue"
@@ -42,6 +43,21 @@ import sys
 DEFAULT_EXTS = ('php js jsx mjs cjs ts tsx py rb go rs java kt swift c h cc cpp hpp '
                 'cs scala sh bash sql vue svelte css scss less html twig erb '
                 'json yml yaml toml')
+
+
+def debug(msg=None):
+    """除錯輸出：只有設定環境變數 MAP_DRIFT_DEBUG=1 時才寫到 stderr。
+
+    本工具設計上「永遠靜默、永遠 exit 0」，代價是壞掉時與「乾淨」看起來一模一樣。
+    這個開關讓使用者能在不改變預設行為的前提下查出被吞掉的例外。
+    未帶 msg 時輸出目前例外的完整 traceback。
+    """
+    if os.environ.get('MAP_DRIFT_DEBUG') in (None, '', '0'):
+        return
+    try:
+        sys.stderr.write((msg + '\n') if msg else traceback.format_exc())
+    except Exception:
+        pass
 
 
 def ext_pattern():
@@ -130,6 +146,7 @@ def repo_top_dirs(code_root):
         return {d for d in os.listdir(code_root)
                 if os.path.isdir(os.path.join(code_root, d)) and d != '.git'}
     except Exception:
+        debug()
         return set()
 
 
@@ -143,6 +160,9 @@ def extract_refs(text, code_root=None):
     refs = set(BACKTICK_RE.findall(text))
     refs |= set(BARE_RE.findall(text))
     refs = {r for r in refs if not SKIP_RE.match(r)}
+    # 含 .. 的路徑可以跳出 repo（src/../../x.py 通過頂層目錄過濾後會去檢查 repo 外的位置），
+    # 而且「map 該引用 repo 內的檔案」本來就不會寫 ..，直接排除。
+    refs = {r for r in refs if '..' not in r.split('/')}
     if code_root:
         tops = repo_top_dirs(code_root)
         if tops:
@@ -153,8 +173,10 @@ def extract_refs(text, code_root=None):
 def read_text(path):
     """讀檔並容錯：任何讀取失敗都回空字串，不讓 hook 因為單一檔案出錯而中斷。"""
     try:
-        return io.open(path, encoding='utf-8', errors='ignore').read()
+        with io.open(path, encoding='utf-8', errors='ignore') as f:
+            return f.read()
     except Exception:
+        debug()
         return ''
 
 
@@ -186,6 +208,7 @@ def git_output(args, timeout):
                            encoding='utf-8', errors='replace')
         return r.stdout.strip()
     except Exception:
+        debug()
         return ''
 
 
@@ -240,12 +263,14 @@ def run_hook(explicit_root):
     try:
         raw = sys.stdin.read()
     except Exception:
+        debug()
         return
     if not raw or not raw.strip():
         return
     try:
         data = json.loads(raw)
     except Exception:
+        debug()
         return
 
     map_path = ((data.get('tool_input') or {}).get('file_path') or '')
@@ -409,5 +434,5 @@ if __name__ == '__main__':
     try:
         main()
     except Exception:
-        pass          # 永不影響呼叫端
+        debug()       # 預設靜默，永不影響呼叫端；MAP_DRIFT_DEBUG=1 時才看得到原因
     sys.exit(0)
