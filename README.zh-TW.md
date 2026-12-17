@@ -4,7 +4,7 @@
 
 [產品定位](docs/PRODUCT.zh-TW.md)
 
-> 舊版外掛使用者請先停用舊外掛，再安裝新版，避免重複 Hook。儲存庫網址暫時維持原名。
+> 舊版外掛使用者請先停用舊外掛，再安裝新版，避免重複 Hook。
 
 Claude Code plugin：讀取架構 map 文件時，自動檢查它引用的程式碼路徑是否已經失效。
 
@@ -24,7 +24,7 @@ map（架構地圖、模組導覽、檔案索引，隨你怎麼叫）是人工�
 ## 安裝
 
 ```
-/plugin marketplace add https://github.com/kuangltw/map-drift
+/plugin marketplace add https://github.com/kuangltw/documentation-drift-checker
 /plugin install documentation-drift-checker@documentation-drift-checker
 ```
 

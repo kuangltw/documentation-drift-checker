@@ -11,11 +11,11 @@ A lightweight, Git-aware Claude Code plugin for documentation drift detection. C
 ## Installation
 
 ```
-/plugin marketplace add https://github.com/kuangltw/map-drift
+/plugin marketplace add https://github.com/kuangltw/documentation-drift-checker
 /plugin install documentation-drift-checker@documentation-drift-checker
 ```
 
-Requires Python 3 (or Python on Windows) and Bash. Git Bash works on Windows. Existing users should disable the old plugin before installing the renamed plugin to avoid duplicate hooks. The repository URL retains its legacy slug until a separate repository settings migration.
+Requires Python 3 (or Python on Windows) and Bash. Git Bash works on Windows. Existing users should disable the old plugin before installing the renamed plugin to avoid duplicate hooks.
 
 ## Usage
 
