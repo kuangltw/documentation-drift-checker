@@ -15,7 +15,7 @@ A lightweight, Git-aware Claude Code plugin for documentation drift detection. C
 /plugin install documentation-drift-checker@documentation-drift-checker
 ```
 
-Requires Python 3 (or Python on Windows) and Bash. Git Bash works on Windows. Existing users should disable the old plugin before installing the renamed plugin to avoid duplicate hooks.
+Requires Python 3 (or Python on Windows) and Bash. Git Bash works on Windows. Existing users should disable the old plugin before installing the renamed plugin to avoid duplicate hooks. The old `/map-drift` command was renamed to `/docs-drift`; the duplicate `commands/map-drift.md` has been removed.
 
 ## Usage
 
@@ -61,6 +61,12 @@ Common source extensions are supported by default, including PHP, JS, TS, Python
 ```
 
 Arbitrary extensions are intentionally excluded to reduce false positives from images, Markdown and version numbers.
+
+### Dot-prefixed directories
+
+Referenced paths whose first segment is a dot-prefixed directory (for example `.claude/hooks/x.js` or `.github/workflows/ci.yml`) are **not checked**. The checker only validates paths whose first segment is a non-dot top-level directory of the code root.
+
+A map file located inside such a directory (for example `.claude/docs/effects-map.md`) is still discovered. But if all of its references start with a dot-prefixed directory, nothing remains to check, so the map is omitted from the `--full` report instead of being shown as clean. A clean or missing entry is therefore not proof that those references exist.
 
 ### Code root
 
